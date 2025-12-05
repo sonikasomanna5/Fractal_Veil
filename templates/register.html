@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Register · Fractal Veil Level 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Share Tech Mono', monospace;
+      background: radial-gradient(circle at top, #101522 0, #02030b 40%, #000000 100%);
+      color: #e5f7ff;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(3,12,28,0.96), rgba(2,9,22,0.96));
+      border-radius: 18px;
+      border: 1px solid rgba(0,255,198,0.4);
+      box-shadow: 0 0 18px rgba(0,0,0,0.9);
+      padding: 20px 22px;
+      width: 100%;
+      max-width: 380px;
+      margin: auto 0;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      text-align: center;
+      color: #8fa7c7;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      color: #9fc6ff;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(1,8,18,0.95);
+      color: #e5f7ff;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.7);
+      background: linear-gradient(90deg, #00ffc6, #00e0ff);
+      color: #02030b;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      text-align: center;
+      color: #8fa7c7;
+    }
+    .footer a { color: #00ffc6; text-decoration: none; }
+    .flash { font-size: 0.78rem; color: #ff9ac0; margin-bottom: 8px; text-align: center; }
+    .middle-footer {
+      margin-top: 12px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #8fa7c7;
+      text-align: center;
+      border-top: 1px solid rgba(0,255,198,0.06);
+      width: 100%;
+      max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Register</h1>
+    <div class="subtitle">Create your Level 3 cyber-secure account</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      <label>Name</label>
+      <input type="text" name="name">
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="footer">
+      Already have an account?
+      <a href="/login">Login here</a>
+    </div>
+  </div>
+  <footer class="middle-footer">
+    <span>&copy; 2025 Fractal Veil · All Rights Reserved</span>
+  </footer>
+</body>
+</html>

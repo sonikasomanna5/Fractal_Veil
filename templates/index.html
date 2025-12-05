@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Fractal Veil · Cyber Stego-Crypto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #02030b;
+      --bg-alt: #050819;
+      --accent: #00ffc6;
+      --accent-soft: #00e0ff;
+      --accent-hot: #ff2dfb;
+      --text-main: #e5f7ff;
+      --text-muted: #8fa7c7;
+      --border-soft: rgba(0,255,198,0.25);
+      --card-bg: rgba(8,15,35,0.96);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f3f6ff;
+      --bg-alt: #ffffff;
+      --accent: #0c8bff;
+      --accent-soft: #00b7ff;
+      --accent-hot: #ff1e82;
+      --text-main: #050819;
+      --text-muted: #5b6a8c;
+      --border-soft: rgba(12,139,255,0.25);
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0,255,198,0.18), transparent 55%),
+        radial-gradient(circle at bottom, rgba(0,224,255,0.18), transparent 55%),
+        radial-gradient(circle at center, rgba(255,45,251,0.09), transparent 60%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 26px; height: 26px; border-radius: 10px; border: 1px solid rgba(0,255,198,0.6); background: conic-gradient(from 130deg, rgba(0,255,198,0.5), rgba(0,224,255,0.2), rgba(255,45,251,0.4), rgba(0,255,198,0.5)); box-shadow: 0 0 12px rgba(0,255,198,0.8); position: relative; overflow: hidden; }
+    .brand-title { font-family: "Share Tech Mono", monospace; text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.85rem; }
+    .brand-sub { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+    .nav { display: flex; align-items: center; gap: 8px; font-family: "Share Tech Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; flex-wrap: wrap; justify-content: flex-end; }
+    .nav a { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(0,255,198,0.4); color: var(--accent-soft); }
+    .nav a.primary { background: linear-gradient(120deg, var(--accent), var(--accent-soft)); border-color: transparent; color: #02030b; box-shadow: 0 0 16px rgba(0,255,198,0.8); }
+
+    .theme-toggle { position: relative; padding: 4px 10px 4px 26px; border-radius: 999px; border: 1px solid rgba(0,255,198,0.4); background: rgba(4,10,28,0.9); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; }
+    .theme-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; left: 6px; background: radial-gradient(circle at 30% 20%, #ffffff, var(--accent)); box-shadow: 0 0 10px rgba(0,255,198,0.9); }
+    [data-theme="light"] .theme-dot { background: radial-gradient(circle at 30% 20%, #ffffff, #ffeb8a); box-shadow: 0 0 10px rgba(255,230,120,0.9); }
+
+    main {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+    @media (max-width: 900px) { main { padding: 0 12px; } }
+
+    .hero {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      background:
+        radial-gradient(circle at top left, rgba(0,255,198,0.14), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(0,224,255,0.12), transparent 60%),
+        linear-gradient(135deg, rgba(5,10,28,0.98), rgba(2,6,18,0.98));
+      box-shadow: 0 0 24px rgba(0,0,0,0.9);
+      text-align: center;
+      width: min(100%, 1600px);
+      max-width: 1600px;
+      margin: 0 auto;
+      position: relative;
+      animation: heroEnter 0.8s ease-out;
+    }
+    @media (max-width: 100px) { .hero { width: calc(100% - 69px); } }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-kicker { font-family: "Share Tech Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-soft); margin-bottom: 8px; }
+    .hero-title { font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom:6px; }
+    .hero-title span { color: var(--accent); text-shadow: 0 0 10px rgba(0,255,198,0.9); }
+
+    .hero-sub { font-size: 0.9rem; color: var(--text-muted); max-width: 620px; line-height: 1.6; margin-bottom: 14px; text-align: center; }
+    .hero-sub p { margin-bottom: 8px; font-family: "Share Tech Mono", monospace; }
+    .hero-sub p:last-child { margin-bottom: 0; }
+
+    .hero-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; justify-content: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 999px; font-family: "Share Tech Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; border: 1px solid rgba(0,255,198,0.4); cursor: pointer; }
+    .btn.primary { background: linear-gradient(120deg, var(--accent), var(--accent-soft)); border-color: transparent; color: #02030b; box-shadow: 0 0 16px rgba(0,255,198,0.8); }
+    .btn.ghost { background: transparent; color: var(--accent-soft); }
+
+    .panel { padding: 14px 16px; border-radius: 20px; border: 1px solid var(--border-soft); background: linear-gradient(135deg, rgba(6,12,32,0.98), rgba(2,8,20,0.98)); box-shadow: 0 0 20px rgba(0,0,0,0.9); font-size: 0.86rem; }
+
+    .middle-footer { margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-family: "Share Tech Mono", monospace; }
+    footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: "Share Tech Mono", monospace; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <div class="brand-title">FRACTAL VEIL</div>
+          <div class="brand-sub">A MORPHOGENIC STEGO-CRYPTO</div>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="theme-dot"></span>
+          <span class="theme-label">Theme</span>
+        </button>
+        <a href="/how">Workflow</a>
+        <a href="/features">Features</a>
+        <a href="/login" class="primary">Login</a>
+        <a href="/register">Register</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-kicker">Fractal Harmonics · Encrypted Across Dimensions</div>
+        <br>
+        <h1 class="hero-title">
+          A <br><span>Symphony  of Patterns</span> <br>Guarding Your Data
+        </h1>
+        <br>
+        <div class="hero-sub">
+          <p>Imagine a world where messages don't merely get encrypted — </p>
+          <p>they transform into glowing galaxies of fractal patterns.Only those </p><p>
+            who hold both halves of the secret key can summon the hidden message back</p>
+          <p>from the visual universe. Fractal Veil turns every conversation into a digital  </p><p>
+             artifact, a self-protecting entity that evaporates after serving its purpose...</p>
+          <br><hr><br><p>To everyone else, it's just art.</p>
+          <p>To you, it's a portal.</p>
+        </div>
+        <div class="hero-buttons">
+          <a href="/login" class="btn primary">Open Dashboard</a>
+          <a href="/how" class="btn ghost">View Workflow</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="middle-footer">
+      <span>&copy; 2025 Fractal Veil · All Rights Reserved</span>
+      <span> </span>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('fv-theme');
+      if (saved === 'light') {
+        root.setAttribute('data-theme', 'light');
+      }
+      const toggle = document.getElementById('themeToggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('fv-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>

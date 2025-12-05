@@ -1,0 +1,9 @@
+flask
+flask_sqlalchemy
+flask_login
+sqlalchemy
+pycryptodome
+pillow
+matplotlib
+numpy
+argon2-cffi

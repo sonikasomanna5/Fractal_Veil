@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard · Fractal Veil Level 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #02030b;
+      --bg-alt: #050819;
+      --accent: #00ffc6;
+      --accent-soft: #00e0ff;
+      --accent-hot: #ff2dfb;
+      --text-main: #e5f7ff;
+      --text-muted: #8fa7c7;
+      --border-soft: rgba(0,255,198,0.25);
+      --card-bg: rgba(8,15,35,0.96);
+    }
+    [data-theme="light"] {
+      --bg-main: #f3f6ff;
+      --bg-alt: #ffffff;
+      --accent: #0c8bff;
+      --accent-soft: #00b7ff;
+      --accent-hot: #ff1e82;
+      --text-main: #050819;
+      --text-muted: #5b6a8c;
+      --border-soft: rgba(12,139,255,0.25);
+      --card-bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0,255,198,0.18), transparent 55%),
+        radial-gradient(circle at bottom, rgba(0,224,255,0.18), transparent 55%),
+        radial-gradient(circle at center, rgba(255,45,251,0.09), transparent 60%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 10px;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,255,198,0.6);
+      background:
+        conic-gradient(from 130deg, rgba(0,255,198,0.5), rgba(0,224,255,0.2), rgba(255,45,251,0.4), rgba(0,255,198,0.5));
+      box-shadow: 0 0 10px rgba(0,255,198,0.8);
+    }
+    .logo-text-main {
+      font-family: "Share Tech Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.8rem;
+    }
+    .logo-text-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Share Tech Mono", monospace;
+      font-size: 0.72rem;
+    }
+    .theme-toggle {
+      position: relative;
+      padding: 4px 10px 4px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(4,10,28,0.9);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .theme-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      left: 6px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, var(--accent));
+      box-shadow: 0 0 10px rgba(0,255,198,0.9);
+    }
+    [data-theme="light"] .theme-dot {
+      background: radial-gradient(circle at 30% 20%, #ffffff, #ffeb8a);
+      box-shadow: 0 0 10px rgba(255,230,120,0.9);
+    }
+    .user-info { font-size: 0.72rem; }
+    .user-info span { color: var(--accent-soft); }
+    .user-info a {
+      margin-left: 8px;
+      color: #ff9ac0;
+      text-decoration: none;
+    }
+    .flash {
+      font-size: 0.8rem;
+      color: #ff9ac0;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      text-align: center;
+      font-family: "Share Tech Mono", monospace;
+    }
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 0 18px rgba(0,0,0,0.9);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      font-size: 0.85rem;
+    }
+    .section-title {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .session-block {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .session-main { font-size: 0.95rem; margin-bottom: 2px; }
+    .session-tag { font-size: 0.72rem; color: var(--accent-soft); }
+    .new-chat-form {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .new-chat-form label {
+      display: block;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      color: #9fc6ff;
+    }
+    .new-chat-form input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(1,8,18,0.96);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      outline: none;
+    }
+    .new-chat-form button {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.7);
+      background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+      color: #02030b;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      cursor: pointer;
+      font-family: "Share Tech Mono", monospace;
+    }
+    .contacts-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 4px;
+    }
+    .contact-item {
+      padding: 7px 8px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      background: rgba(1,8,18,0.95);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #c9e3ff;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .contact-item:hover {
+      border-color: rgba(0,255,198,0.5);
+      box-shadow: 0 0 10px rgba(0,255,198,0.4);
+    }
+    .contact-item.active {
+      border-color: rgba(0,255,198,0.85);
+      background:
+        radial-gradient(circle at top left, rgba(0,255,198,0.22), rgba(1,8,18,0.98));
+      box-shadow: 0 0 14px rgba(0,255,198,0.5);
+    }
+    .contact-name { font-size: 0.86rem; }
+    .contact-meta { font-size: 0.7rem; color: var(--text-muted); }
+
+    .chat {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 0 18px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 10px;
+      min-height: 0;
+      font-size: 0.85rem;
+    }
+    .chat-header {
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chat-peer { font-size: 0.95rem; }
+    .chat-peer span {
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(0,255,198,0.7);
+    }
+    .chat-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      padding-bottom: 6px;
+    }
+    .msg-row {
+      margin-bottom: 8px;
+      max-width: 72%;
+      display: flex;
+      gap: 6px;
+    }
+    .msg-row.me {
+      margin-left: auto;
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .msg-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0,255,198,0.6);
+      background: #000;
+      flex-shrink: 0;
+    }
+    .msg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .msg-content { flex: 1; }
+    .msg-bubble {
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(0,255,198,0.10);
+      border: 1px solid rgba(0,255,198,0.45);
+      font-size: 0.8rem;
+    }
+    .msg-row.me .msg-bubble {
+      background: rgba(0,224,255,0.12);
+      border-color: rgba(0,224,255,0.7);
+    }
+    .msg-meta {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .decrypt-form {
+      margin-top: 4px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .decrypt-form input {
+      flex: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(1,8,18,0.96);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      outline: none;
+    }
+    .decrypt-form button {
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.7);
+      background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+      color: #02030b;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 2px 10px;
+      cursor: pointer;
+      font-family: "Share Tech Mono", monospace;
+    }
+    .opened {
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(0,255,198,0.7);
+      background: rgba(0,20,20,0.85);
+      font-size: 0.8rem;
+    }
+    .opened-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+      font-family: "Share Tech Mono", monospace;
+    }
+
+    .chat-input {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 6px;
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 6px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .chat-input { grid-template-columns: 1fr; }
+    }
+    .chat-input textarea {
+      flex: 1;
+      min-height: 42px;
+      max-height: 90px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(1,8,18,0.96);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      outline: none;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+    }
+    .chat-input-right {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pass-row-main {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .pass-row-main input {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,255,198,0.4);
+      background: rgba(1,8,18,0.96);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .pass-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.7);
+      background: rgba(0,255,198,0.08);
+      color: var(--accent-soft);
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-family: "Share Tech Mono", monospace;
+      white-space: nowrap;
+    }
+    .pass-split-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .pass-split-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pass-split-col label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .pass-split-col input {
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,255,198,0.35);
+      background: rgba(1,8,18,0.96);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      outline: none;
+    }
+    .pass-split-col button {
+      margin-top: 2px;
+      align-self: flex-end;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.6);
+      background: rgba(0,255,198,0.08);
+      color: var(--accent-soft);
+      font-size: 0.65rem;
+      padding: 3px 6px;
+      cursor: pointer;
+      font-family: "Share Tech Mono", monospace;
+    }
+    .chat-input-right button.send-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,198,0.7);
+      background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+      color: #02030b;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      cursor: pointer;
+      align-self: flex-end;
+      font-family: "Share Tech Mono", monospace;
+      margin-top: 8px;
+    }
+    .hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .middle-footer {
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid rgba(0,255,198,0.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-block">
+        <div class="logo-mark"></div>
+        <div>
+          <div class="logo-text-main">FRACTAL VEIL</div>
+          <div class="logo-text-sub">MORPHOGENIC STEGO-CTYPTO SYSTEM</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="theme-dot"></span>
+          <span>Theme</span>
+        </button>
+        <div class="user-info">
+          Logged in as: <span>{{ current_user.name or current_user.email }}</span>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="session-block">
+          <div class="section-title">Session</div>
+          <div class="session-main">Fractal stego-crypto channel</div>
+          <div class="session-tag">Split secrets</div>
+        </div>
+
+        <form class="new-chat-form" method="post" action="{{ url_for('start_chat') }}">
+          <div class="section-title">Start new chat</div>
+          <label>Recipient email</label>
+          <input type="email" name="email" placeholder="someone@example.com" required>
+          <button type="submit">Start</button>
+        </form>
+
+        <div class="section-title">Contacts</div>
+        <div class="contacts-list">
+          {% for contact in contacts %}
+            <a href="{{ url_for('conversation', user_id=contact.id) }}">
+              <div class="contact-item {% if selected_contact and selected_contact.id == contact.id %}active{% endif %}">
+                <div class="contact-name">{{ contact.name or contact.email }}</div>
+                <div class="contact-meta">Click to open conversation</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </aside>
+      </aside>
+
+      <section class="chat">
+        {% if selected_contact %}
+          <div class="chat-header">
+            <div>
+              <div class="chat-peer">
+                Conversation with <span>{{ selected_contact.name or selected_contact.email }}</span>
+              </div>
+              
+            </div>
+          </div>
+
+          <div class="chat-body">
+            {% if opened_text %}
+              <div class="opened">
+                <div class="opened-title">Decrypted message </div>
+                <div>{{ opened_text }}</div>
+              </div>
+            {% endif %}
+
+            {% for m in messages %}
+              <div class="msg-row {% if m.sender_id == current_user.id %}me{% endif %}">
+                <div class="msg-thumb">
+                  <img src="/{{ m.stego_path }}" alt="stego fractal thumbnail">
+                </div>
+                <div class="msg-content">
+                  <div class="msg-bubble">
+                    Fractal stego image created for this message.
+                  </div>
+                  <div class="msg-meta">
+                    {% if m.sender_id == current_user.id %}You{% else %}{{ selected_contact.name or selected_contact.email }}{% endif %}
+                    · {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}
+                  </div>
+                  <form class="decrypt-form" method="post" action="{{ url_for('open_message', msg_id=m.id) }}">
+                    <input type="password" name="passphrase" placeholder="Enter passphrase " required>
+                    <button type="submit">Decrypt</button>
+                  </form>
+                </div>
+              </div>
+            {% else %}
+              <div class="msg-row">
+                <div class="msg-content">
+                  <div class="msg-bubble">
+                    No messages yet. Send your first fractal-secured message to begin this channel.
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <form class="chat-input" method="post" action="{{ url_for('send_message', user_id=selected_contact.id) }}">
+            <textarea name="message" placeholder="Type your secret message here..."></textarea>
+            <div class="chat-input-right">
+              <div class="pass-row-main">
+                <input type="text" id="autoPass" name="passphrase" readonly placeholder="Click Generate for full passphrase">
+                <button type="button" class="pass-btn" id="genPassBtn">Generate</button>
+              </div>
+              <div class="pass-split-row">
+                <div class="pass-split-col">
+                  <label>Part A </label>
+                  <input type="text" id="partA" readonly>
+                  <button type="button" id="copyA">Copy A</button>
+                </div>
+                <div class="pass-split-col">
+                  <label>Part B </label>
+                  <input type="text" id="partB" readonly>
+                  <button type="button" id="copyB">Copy B</button>
+                </div>
+              </div>
+              <button type="submit" class="send-btn">Send</button>
+            </div>
+          </form>
+        {% else %}
+          <div class="chat-header">
+            <div class="chat-peer">No conversation selected</div>
+            <div class="chat-sub">Choose a contact or start a new chat from the left panel.</div>
+          </div>
+          <div class="chat-body">
+            <div class="msg-row">
+              <div class="msg-content">
+                <div class="msg-bubble">
+                  Use the "Start new chat" box on the left to begin a conversation with any registered email.
+  
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+    </div>
+
+    <footer class="middle-footer">
+      <span>&copy; 2025 Fractal Veil </span>
+      <span>.All Rights Reserved</span>
+    </footer>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('fv-theme');
+      if (saved === 'light') {
+        root.setAttribute('data-theme', 'light');
+      }
+      const toggle = document.getElementById('themeToggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('fv-theme', next);
+        });
+      }
+
+      function generatePassphrase(len) {
+        const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lower = "abcdefghijklmnopqrstuvwxyz";
+        const digits = "0123456789";
+        const symbols = "!@#$%^&*()-_=+[]{};:,.?/";
+        const all = upper + lower + digits + symbols;
+
+        function pick(str) {
+          return str[Math.floor(Math.random() * str.length)];
+        }
+
+        let result = "";
+        // Ensure at least one of each main category
+        result += pick(upper);
+        result += pick(lower);
+        result += pick(digits);
+        result += pick(symbols);
+
+        for (let i = 4; i < len; i++) {
+          result += pick(all);
+        }
+
+        // Shuffle characters
+        result = result.split("").sort(() => Math.random() - 0.5).join("");
+        return result;
+      }
+
+      function splitPassphrase(p) {
+        const mid = Math.ceil(p.length / 2);
+        return [p.slice(0, mid), p.slice(mid)];
+      }
+
+      const passInput = document.getElementById("autoPass");
+      const genBtn = document.getElementById("genPassBtn");
+      const partAInput = document.getElementById("partA");
+      const partBInput = document.getElementById("partB");
+      const copyAButton = document.getElementById("copyA");
+      const copyBButton = document.getElementById("copyB");
+
+      if (genBtn && passInput) {
+        genBtn.addEventListener("click", () => {
+          const p = generatePassphrase(16);
+          passInput.value = p;
+          const [a, b] = splitPassphrase(p);
+          if (partAInput) partAInput.value = a;
+          if (partBInput) partBInput.value = b;
+        });
+      }
+
+      if (copyAButton && partAInput) {
+        copyAButton.addEventListener("click", async () => {
+          if (!partAInput.value) return;
+          try {
+            await navigator.clipboard.writeText(partAInput.value);
+            alert("Part A copied. Send this over channel #1 (e.g., WhatsApp).");
+          } catch (e) {
+            alert("Could not copy automatically. Please copy manually.");
+          }
+        });
+      }
+      if (copyBButton && partBInput) {
+        copyBButton.addEventListener("click", async () => {
+          if (!partBInput.value) return;
+          try {
+            await navigator.clipboard.writeText(partBInput.value);
+            alert("Part B copied. Send this over channel #2 (e.g., Instagram DM).");
+          } catch (e) {
+            alert("Could not copy automatically. Please copy manually.");
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
